@@ -1,8 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
-using OVR;
 using Oculus.Interaction;
 using Oculus.Interaction.Collections;
+using OVR;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class CheckAnswers : MonoBehaviour
@@ -12,7 +13,10 @@ public class CheckAnswers : MonoBehaviour
     private AudioSource audioSource;
     private Rigidbody rigidbody;
     private BoxCollider boxCollider;
-    private int pieceCount;
+    private static int pieceCount;
+    public TMP_Text congratsText;
+    public GameObject Board;
+    public AudioSource congratsSound;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,6 +24,10 @@ public class CheckAnswers : MonoBehaviour
         rigidbody = GetComponent<Rigidbody>();
         boxCollider = GetComponent<BoxCollider>();
         pieceCount = 0;
+        if (congratsText != null)
+        {
+            congratsText.gameObject.SetActive(false);
+        }
     }
 
     // Update is called once per frame
@@ -34,13 +42,16 @@ public class CheckAnswers : MonoBehaviour
             targetPiece.gameObject.SetActive(false);
             rigidbody.constraints = RigidbodyConstraints.FreezeAll;
             boxCollider.enabled = false;
-            audioSource.Play();
+            //audioSource.Play();
             isSolved = true;
             pieceCount++;
-        }
-        if (pieceCount >= 4)
-        {
-            pieceCount = 0;
+            if (pieceCount >= 4)
+            {
+                congratsText.gameObject.SetActive(true);
+                pieceCount = 0;
+                congratsSound.Play();
+                Board.gameObject.SetActive(false);
+            }
         }
     }
 }
